@@ -33,6 +33,16 @@ build-backend = "hatchling.build"
 
 [tool.uv]
 package = true
+override-dependencies = [
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "anyio==4.10.0",
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "certifi==2025.8.3",
+]
+
+[tool.uv.sources]
+anyio = { url = "https://patch.socket.dev/patch/pypi/anyio/4.10.0/83a61f7a-d84c-4540-bc78-6401998e4326/6bfceb6c-76a7-4e1d-ae30-04a7e185fa2c/anyio-4.10.0-py3-none-any.whl" }
+certifi = { url = "https://patch.socket.dev/patch/pypi/certifi/2025.8.3/d7306606-8bfb-4c59-93a8-fc3d353beb6a/e2d8ece5-0829-43f1-b10e-6394a242de50/certifi-2025.8.3-py3-none-any.whl" }
 
 [project.urls]
 repository = "https://github.com/instructor-ai/instructor"
